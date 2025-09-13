@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install -r requirements.txt
+          python -m playwright install
+      - name: Run smoke (web auth & tenancy)
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
+          USER2_EMAIL: ${{ secrets.USER2_EMAIL }}
+          USER2_PASS: ${{ secrets.USER2_PASS }}
+          TENANT1_HOST: ${{ secrets.TENANT1_HOST }}
+          TENANT2_HOST: ${{ secrets.TENANT2_HOST }}
+          TENANT1_ID: ${{ secrets.TENANT1_ID }}
+          TENANT2_ID: ${{ secrets.TENANT2_ID }}
+          PW_TIMEOUT_MS: 40000
+        run: |
+          source .venv/bin/activate
+          pytest -q tests/web/test_auth_and_tenant.py --junitxml=reports/junit.xml
+      - name: Upload junit
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-${{ matrix.browser }}
+          path: reports/junit.xml

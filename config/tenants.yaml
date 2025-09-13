@@ -1,0 +1,7 @@
+tenants:
+  company1:
+    host: "https://company1.workflowpro.com"
+    id: "company1"
+  company2:
+    host: "https://company2.workflowpro.com"
+    id: "company2"

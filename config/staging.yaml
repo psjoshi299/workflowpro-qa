@@ -1,0 +1,3 @@
+base_url: "https://staging.workflowpro.com"
+timeouts:
+  default_ms: 40000

@@ -1,0 +1,17 @@
+matrix:
+  - browser: chromium
+    os: ubuntu-latest
+    viewport: { width: 1366, height: 900 }
+  - browser: firefox
+    os: ubuntu-latest
+    viewport: { width: 1366, height: 900 }
+  - browser: webkit
+    os: ubuntu-latest
+    viewport: { width: 1366, height: 900 }
+mobile_devices:
+  - device: "Google Pixel 8"
+    os: "android"
+    browser: "chrome"
+  - device: "iPhone 15"
+    os: "ios"
+    browser: "safari"

@@ -1,0 +1,3 @@
+base_url: "https://app.workflowpro.com"
+timeouts:
+  default_ms: 30000
